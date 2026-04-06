@@ -1,0 +1,29 @@
+{
+  "name": "studio-dezolent",
+  "private": true,
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@sanity/vision": "latest",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sanity": "^5.14.1",
+    "styled-components": "^6.3.12"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.0.0"
+  },
+  "overrides": {
+    "@asamuzakjp/css-color": {
+      "lru-cache": "11.2.7"
+    },
+    "@asamuzakjp/dom-selector": {
+      "lru-cache": "11.2.7"
+    }
+  }
+}
