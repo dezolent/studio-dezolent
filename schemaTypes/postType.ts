@@ -58,10 +58,11 @@ export const postType = defineType({
         }),
 
         defineField({
-            name: 'isFeatured',
-            title: 'Featured Post',
-            type: 'boolean',
-            initialValue: false,
+            name: 'category',
+            title: 'Category',
+            type: 'reference',
+            to: [{type: 'category'}],
+            validation: (Rule) => Rule.required(),
         }),
 
         defineField({
@@ -70,6 +71,34 @@ export const postType = defineType({
             type: 'array',
             of: [
                 {type: 'block'},
+                {
+                    type: 'object',
+                    name: 'blockquoteWithCite',
+                    title: 'Blockquote with Citation',
+                    fields: [
+                        defineField({
+                            name: 'text',
+                            title: 'Quote',
+                            type: 'text',
+                            validation: (Rule) => Rule.required(),
+                        }),
+                        defineField({
+                            name: 'cite',
+                            title: 'Source URL',
+                            type: 'url',
+                        }),
+                        defineField({
+                            name: 'citeLabel',
+                            title: 'Source Label',
+                            type: 'string',
+                            description: 'e.g. "Billboard", "Rolling Stone"',
+                        }),
+                    ],
+                    preview: {
+                        select: {title: 'text'},
+                        prepare: ({title}: {title: string}) => ({title: `❝ ${title}`}),
+                    },
+                },
                 {
                     type: 'image',
                     options: {hotspot: true},
